@@ -1,9 +1,10 @@
 /* Ceramic Repair Guide — service worker (beta v0.9.0) */
-var CACHE = "crg-v0.9.0";
+var CACHE = "crg-v0.9.1";
 var ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./icons/favicon-48.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/maskable-512.png",
