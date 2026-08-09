@@ -82,6 +82,13 @@
   .cite{font-size:.92rem;color:var(--muted);margin:0}
   .cite em{color:var(--ink);font-style:italic}
   .cite a{color:var(--accent)}
+  .refs{display:flex;flex-direction:column;gap:20px}
+  .ref{display:flex;gap:14px;align-items:flex-start}
+  .ref .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:8px}
+  .ref .dot.pending{background:transparent;border:2px solid var(--accent);width:9px;height:9px;box-sizing:border-box}
+  .status{display:inline-block;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+          padding:3px 9px;border-radius:999px;margin-bottom:7px;background:var(--soft);color:var(--accent);
+          border:1px solid color-mix(in srgb, var(--accent) 30%, transparent)}
   .author{display:flex;gap:16px;align-items:flex-start;margin-top:4px}
   .author .bar{flex:0 0 3px;align-self:stretch;border-radius:2px;background:linear-gradient(180deg,var(--E),var(--D),var(--R),var(--GC),var(--OC))}
   .author p{margin:0;font-size:.94rem;color:var(--muted)}
@@ -136,8 +143,18 @@
   <section>
     <h2>The evidence behind it</h2>
     <div class="card">
-      <p class="cite">Based on the following publication:<br><br>
-      Almeida G, Marques JA, Blatz MB, Falacho RI. Managing Fractured Ceramic Restorations: Current Evidence and Best Practices — A Scoping Review. <em>J Esthet Restor Dent.</em> 2026;38(5):1032–1071. <a href="https://doi.org/10.1111/jerd.70055" target="_blank" rel="noopener">doi:10.1111/jerd.70055</a></p>
+      <div class="refs">
+        <div class="ref">
+          <span class="dot"></span>
+          <p class="cite"><span class="status">Published</span><br>
+          Almeida G, Marques JA, Blatz MB, Falacho RI. Managing Fractured Ceramic Restorations: Current Evidence and Best Practices — A Scoping Review. <em>J Esthet Restor Dent.</em> 2026;38(5):1032–1071. <a href="https://doi.org/10.1111/jerd.70055" target="_blank" rel="noopener">doi:10.1111/jerd.70055</a></p>
+        </div>
+        <div class="ref">
+          <span class="dot pending"></span>
+          <p class="cite"><span class="status">Under publication</span><br>
+          Clinical algorithm paper — the decision tree and treatment-sequence framework this app is built on. Full reference will be added here once published.</p>
+        </div>
+      </div>
     </div>
   </section>
 
