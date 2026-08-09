@@ -3,658 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ceramic Repair Guide</title>
-<meta name="description" content="Step-by-step clinical decision support for repairing fractured ceramic restorations.">
-<link rel="manifest" href="manifest.webmanifest">
+<title>Ceramic Repair Guide — Managing fractured ceramic restorations</title>
+<meta name="description" content="An evidence- and substrate-driven algorithm for managing fractured ceramic restorations. Free step-by-step chairside guide by Rui Falacho.">
+<link rel="icon" type="image/png" sizes="48x48" href="app/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F6F6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1718">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Ceramic Repair">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ceramic Repair Guide">
+<meta property="og:description" content="Step-by-step clinical decision support for managing fractured ceramic restorations.">
+<meta property="og:url" content="https://repair.tao-dentistry.org/">
+<meta property="og:image" content="https://repair.tao-dentistry.org/app/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
-<title>Ceramic Repair Guide</title>
 <style>
   :root{
     --bg:#F2F6F6; --card:#FFFFFF; --ink:#182B2E; --muted:#5B7276; --line:#D9E3E3;
-    --soft:#EAF1F0; --accent:#0E7C7B; --accent-ink:#FFFFFF; --danger:#B4423A; --ok:#2F7D46; --finish:#41585B;
-    --shadow:0 1px 2px rgba(23,42,45,.05), 0 10px 28px -14px rgba(23,42,45,.22);
+    --soft:#EAF1F0; --accent:#0E7C7B; --accent-ink:#FFFFFF;
+    --shadow:0 1px 2px rgba(23,42,45,.05), 0 14px 34px -18px rgba(23,42,45,.28);
     --font:"Avenir Next","Helvetica Neue","Segoe UI",system-ui,-apple-system,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --E:#3E9FD0; --D:#DFA512; --R:#E56CA5; --GC:#74A832; --OC:#8A959B;
   }
   @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0E1718; --card:#152224; --ink:#E5EDEC; --muted:#94A9A9; --line:#25393A;
-      --soft:#1B2D2E; --accent:#41B8AE; --accent-ink:#06302C; --danger:#E4938B; --ok:#8FC79B; --finish:#3A5457;
-      --shadow:none;
-    }
+    :root{ --bg:#0E1718; --card:#152224; --ink:#E5EDEC; --muted:#94A9A9; --line:#25393A;
+           --soft:#1B2D2E; --accent:#41B8AE; --accent-ink:#06302C; --shadow:none; }
   }
-  :root[data-theme="dark"]{
-    --bg:#0E1718; --card:#152224; --ink:#E5EDEC; --muted:#94A9A9; --line:#25393A;
-    --soft:#1B2D2E; --accent:#41B8AE; --accent-ink:#06302C; --danger:#E4938B; --ok:#8FC79B;
-    --shadow:none;
-  }
-  :root[data-theme="light"]{
-    --bg:#F2F6F6; --card:#FFFFFF; --ink:#182B2E; --muted:#5B7276; --line:#D9E3E3;
-    --soft:#EAF1F0; --accent:#0E7C7B; --accent-ink:#FFFFFF; --danger:#B4423A; --ok:#2F7D46; --finish:#41585B;
-    --shadow:0 1px 2px rgba(23,42,45,.05), 0 10px 28px -14px rgba(23,42,45,.22);
-  }
+  :root[data-theme="dark"]{ --bg:#0E1718; --card:#152224; --ink:#E5EDEC; --muted:#94A9A9; --line:#25393A;
+           --soft:#1B2D2E; --accent:#41B8AE; --accent-ink:#06302C; --shadow:none; }
+  :root[data-theme="light"]{ --bg:#F2F6F6; --card:#FFFFFF; --ink:#182B2E; --muted:#5B7276; --line:#D9E3E3;
+           --soft:#EAF1F0; --accent:#0E7C7B; --accent-ink:#FFFFFF;
+           --shadow:0 1px 2px rgba(23,42,45,.05), 0 14px 34px -18px rgba(23,42,45,.28); }
+
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:700px;margin:0 auto;padding:0 16px 56px}
-  header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
-  .top-in{max-width:700px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-  .brand{font-weight:700;font-size:.95rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
-  .brand .bmark{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 180deg,#3E9FD0 0 20%,#DFA512 20% 40%,#E56CA5 40% 60%,#74A832 60% 80%,#8A959B 80% 100%);flex:0 0 auto}
-  .ctx{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rbtn{border:1px solid var(--line);background:transparent;color:var(--muted);font-family:var(--font);font-size:.75rem;border-radius:999px;padding:4px 12px;cursor:pointer}
-  .rbtn:hover{color:var(--ink);border-color:var(--muted)}
-  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:600;color:var(--accent);margin:0 0 8px}
-  h1{font-size:clamp(1.7rem,5.5vw,2.3rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-  h2{font-size:1.25rem;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
-  h3{font-size:.95rem;margin:0 0 8px}
-  p{margin:0 0 12px}
-  .lead{color:var(--muted);font-size:1.02rem;max-width:56ch;text-wrap:pretty}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;padding:13px 22px;font-family:var(--font);font-size:1rem;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
-  .btn:hover{filter:brightness(1.06)}
-  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn.ghost:hover{border-color:var(--muted)}
-  .btn:disabled{opacity:.4;cursor:not-allowed}
-  .btn:focus-visible,.opt:focus-visible,.dot:focus-visible,.rbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font-family:var(--font);color:var(--ink)}
-  .opt:hover{border-color:var(--accent)}
-  .opt .ot{font-weight:600;font-size:1rem}
-  .opt .od{font-size:.85rem;color:var(--muted);margin-top:2px}
-  .opt.on{border-color:var(--accent);background:var(--soft)}
-  .grouplab{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:18px 0 8px;font-weight:600}
-  .circ{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:var(--mono);text-shadow:0 1px 2px rgba(0,0,0,.4);position:relative;flex:0 0 auto;overflow:hidden}
-  .circ span{position:relative;z-index:2}
-  .circ.slash::after{content:"";position:absolute;z-index:3;width:135%;height:3px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.35);transform:rotate(-45deg)}
-  .circ.big{width:66px;height:66px;font-size:1.25rem}
-  .rail{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:thin}
-  .dot{width:36px;height:36px;font-size:.72rem;border:none;cursor:pointer;opacity:.38;padding:0}
-  .dot.done{opacity:.9}
-  .dot.done::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:1}
-  .dot.current{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--accent)}
-  .pbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:6px 0 4px}
-  .pfill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
-  @media (prefers-reduced-motion: reduce){.pfill{transition:none} *{scroll-behavior:auto!important}}
-  .stephead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
-  .stephead .k{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  .items{display:flex;flex-direction:column;gap:10px}
-  .item{border-left:4px solid var(--line);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 14px}
-  .item .schips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-  .schip{font-size:.66rem;font-weight:700;letter-spacing:.07em;padding:2.5px 9px;border-radius:999px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25)}
-  .item .itxt{font-size:.97rem}
-  .after{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;padding:3px 11px;border-radius:999px;border:1.5px dashed var(--muted);color:var(--muted);margin-top:9px}
-  .note{font-size:.86rem;color:var(--muted);border-top:1px dashed var(--line);margin-top:14px;padding-top:11px}
-  .note.warn{color:var(--danger)}
-  .verdict{font-size:clamp(2rem,8vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin:4px 0 10px}
-  .verdict.polish{color:var(--ok)} .verdict.replace{color:var(--danger)} .verdict.repair{color:var(--accent)}
-  ul.tight{margin:8px 0 0;padding-left:20px}
-  ul.tight li{margin-bottom:6px}
-  .legend{display:flex;flex-wrap:wrap;gap:8px}
-  .legend .schip{font-size:.72rem;padding:5px 12px}
-  .howrow{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
-  .hownum{font-family:var(--mono);font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;flex:0 0 auto;margin-top:2px}
-  .foot{font-size:.75rem;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
-  .foot a{color:var(--accent)}
-  header.top{padding-top:env(safe-area-inset-top)}
-  .wrap{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
-  .listview .lrow{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-  .listview .lrow:last-child{border-bottom:none}
-  .listview .circ{width:36px;height:36px;font-size:.74rem}
-  .listview .lt{font-weight:600;font-size:.93rem;margin-top:6px}
-  .ochips{display:inline-flex;gap:5px;flex-wrap:wrap;margin-left:8px;vertical-align:middle}
-  .ochips .schip{font-size:.6rem;padding:2px 8px;font-weight:700}
-  .listview .ld{font-size:.82rem;color:var(--muted)}
-  .seg{display:flex;gap:8px;margin-top:8px}
-  .seg button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 0;font-family:var(--font);font-weight:600;cursor:pointer}
-  .seg button.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
-  .hint{font-size:.82rem;color:var(--muted);margin-top:4px}
-  .gcwrap{margin:2px 0 12px 14px;padding-left:14px;border-left:2px solid var(--line)}
-  .adjust{background:none;border:none;color:var(--accent);font-family:var(--font);font-size:.85rem;font-weight:600;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
-  .bigrow{display:flex;gap:10px}
-  .bigrow .btn{flex:1;padding:16px 10px;font-size:1.05rem}
-  .kv{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
-  .kv .chip{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
-  @media print{
-    header.top,.no-print{display:none!important}
-    body{background:#fff;color:#000}
-    .card{box-shadow:none;border-color:#bbb;break-inside:avoid}
-    :root{--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#bbb;--soft:#f2f2f2}
-  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px calc(60px + env(safe-area-inset-bottom))}
+
+  /* ---- hero ---- */
+  .hero{padding:clamp(40px,9vw,76px) 0 8px;text-align:center}
+  .mark{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto 26px;box-shadow:var(--shadow)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:700;color:var(--accent);margin:0 0 14px}
+  h1{font-size:clamp(1.85rem,6.2vw,2.75rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance;font-weight:700}
+  .lede{color:var(--muted);font-size:clamp(1rem,2.6vw,1.12rem);max-width:52ch;margin:0 auto;text-wrap:pretty}
+
+  /* ---- substrate rule ---- */
+  .rule{display:flex;gap:5px;justify-content:center;margin:30px auto 0;max-width:280px}
+  .rule i{height:5px;flex:1;border-radius:3px;display:block}
+
+  /* ---- cta ---- */
+  .cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin:34px 0 8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;
+       padding:17px 34px;font-family:var(--font);font-size:1.06rem;font-weight:700;cursor:pointer;
+       background:var(--accent);color:var(--accent-ink);text-decoration:none;
+       box-shadow:0 10px 24px -12px color-mix(in srgb, var(--accent) 70%, transparent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .subcta{font-size:.85rem;color:var(--muted)}
+
+  /* ---- sections ---- */
+  section{margin-top:clamp(44px,8vw,68px)}
+  h2{font-size:1.22rem;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+
+  .steps{display:flex;flex-direction:column;gap:20px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);
+           font-family:var(--mono);font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .step p{margin:0;font-size:.97rem}
+  .step strong{display:block;margin-bottom:2px}
+  .step span{color:var(--muted)}
+
+  .subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{font-size:.74rem;font-weight:700;letter-spacing:.04em;padding:5px 13px;border-radius:999px;color:#fff;
+        text-shadow:0 1px 1px rgba(0,0,0,.22)}
+
+  .cite{font-size:.92rem;color:var(--muted);margin:0}
+  .cite em{color:var(--ink);font-style:italic}
+  .cite a{color:var(--accent)}
+  .author{display:flex;gap:16px;align-items:flex-start;margin-top:4px}
+  .author .bar{flex:0 0 3px;align-self:stretch;border-radius:2px;background:linear-gradient(180deg,var(--E),var(--D),var(--R),var(--GC),var(--OC))}
+  .author p{margin:0;font-size:.94rem;color:var(--muted)}
+  .author strong{color:var(--ink);display:block;font-size:1rem;margin-bottom:3px}
+
+  .install{display:flex;gap:14px;align-items:flex-start}
+  .install .ico{flex:0 0 auto;font-size:1.3rem;line-height:1.3}
+  .install p{margin:0;font-size:.94rem;color:var(--muted)}
+  .install strong{color:var(--ink)}
+
+  footer{margin-top:clamp(44px,8vw,68px);border-top:1px solid var(--line);padding-top:20px;
+         font-size:.8rem;color:var(--muted);text-align:center}
+  footer a{color:var(--accent)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
-<header class="top no-print">
-  <div class="top-in">
-    <span class="brand" data-act="homeask" role="button" tabindex="0"><span class="bmark"></span>Ceramic Repair Guide</span>
-    <span class="ctx" id="ctx"></span>
-    <button class="rbtn" id="topnew" data-act="restart">Back to start</button>
+<main class="wrap">
+
+  <div class="hero">
+    <img class="mark" src="app/icons/icon-512.png" alt="Ceramic Repair Guide">
+    <p class="eyebrow">Clinical decision support</p>
+    <h1>Managing fractured ceramic restorations</h1>
+    <p class="lede">An evidence- and substrate-driven algorithm — from the first decision (polish, repair or replace) to the exact adhesive sequence for the substrate combination in front of you.</p>
+    <div class="rule">
+      <i style="background:var(--E)"></i><i style="background:var(--D)"></i><i style="background:var(--R)"></i><i style="background:var(--GC)"></i><i style="background:var(--OC)"></i>
+    </div>
   </div>
-</header>
-<main class="wrap"><div id="app"></div></main>
 
-<script>
-(function(){
-"use strict";
+  <div class="cta">
+    <a class="btn" href="app/">Open the guide →</a>
+    <span class="subcta">Free · works on any phone · no login</span>
+  </div>
 
-/* ---------------- Substrates & constants ---------------- */
-var SUB = {
-  E:  {name:"Enamel",               color:"#3E9FD0"},
-  D:  {name:"Dentin / cement",      color:"#DFA512"},
-  R:  {name:"Composite resin",      color:"#E56CA5"},
-  GC: {name:"Glass ceramic",        color:"#74A832"},
-  OC: {name:"Metal oxide ceramic",  color:"#8A959B"}
-};
-var BASE_ORDER = ["E","D","R"];
-var RINSE = "Rinse & air-dry", AIR = "Air-dry", WAIT = "Wait ~5 min → air-dry";
-var GC_TYPES = {
-  feldspathic:"Feldspathic",
-  leucite:"Leucite-reinforced",
-  disilicate:"Lithium disilicate",
-  unknown:"Type not confirmed"
-};
-var CAUSES = {
-  hazard:     {t:"Hazardous event", d:"A one-off, non-recurring event — trauma, unexpected hard object, iatrogenic damage.", to:"repair"},
-  solvable:   {t:"Identifiable and solvable cause", d:"A cause you can identify and correct (e.g., occlusal interference, parafunction management).", to:"repair"},
-  inadequacy: {t:"Restoration functional inadequacy", d:"The restoration itself is functionally inadequate (design, occlusal scheme, framework).", to:"replace"},
-  esthetics:  {t:"Unsatisfactory overall esthetics", d:"The restoration as a whole is esthetically unacceptable, beyond the fracture itself.", to:"replace"},
-  risk:       {t:"Aggravated risk of failure of the remaining restoration", d:"The remaining restoration is structurally compromised and likely to keep failing.", to:"replace"}
-};
+  <section>
+    <h2>How it works</h2>
+    <div class="card">
+      <div class="steps">
+        <div class="step"><span class="n">1</span><p><strong>Decide.</strong><span>The app walks the decision tree with you: significant impairment? → identify the cause → repair or replace.</span></p></div>
+        <div class="step"><span class="n">2</span><p><strong>Identify the substrates.</strong><span>Select everything exposed on the fracture surface. Every combination resolves to its own validated sequence.</span>
+          <span class="subs">
+            <span class="chip" style="background:var(--E)">Enamel</span>
+            <span class="chip" style="background:var(--D)">Dentin / cement</span>
+            <span class="chip" style="background:var(--R)">Composite</span>
+            <span class="chip" style="background:var(--GC)">Glass ceramic</span>
+            <span class="chip" style="background:var(--OC)">Metal oxide</span>
+          </span></p></div>
+        <div class="step"><span class="n">3</span><p><strong>Follow the sequence.</strong><span>One guided step at a time — with etching times, concentrations, rinse and air-dry cues, and which substrate to protect before each acid step.</span></p></div>
+      </div>
+    </div>
+  </section>
 
-/* ---------------- Step factories ---------------- */
-function st(code, colors, title, items, opts){
-  var s = {code:code, colors:colors, title:title, items:items};
-  if(opts){ for(var k in opts) s[k]=opts[k]; }
-  return s;
-}
-function it(subs, text, after){ return {subs:subs, text:text, after:after||null}; }
-function names(subs){ return subs.map(function(k){return SUB[k].name;}).join(" + "); }
+  <section>
+    <h2>The evidence behind it</h2>
+    <div class="card">
+      <p class="cite">Based on the following publication:<br><br>
+      Almeida G, Marques JA, Blatz MB, Falacho RI. Managing Fractured Ceramic Restorations: Current Evidence and Best Practices — A Scoping Review. <em>J Esthet Restor Dent.</em> 2026;38(5):1032–1071. <a href="https://doi.org/10.1111/jerd.70055" target="_blank" rel="noopener">doi:10.1111/jerd.70055</a></p>
+    </div>
+  </section>
 
-function iso(code, subs){ return st(code, subs, "Rubber dam isolation",
-  [it(subs, "Isolate the operative field with rubber dam before any surface treatment.")]); }
-function bevel(cer){ return st("b", cer, "Bevel",
-  [it(cer, "Bevel the ceramic around the fracture margins with a fine diamond under water spray — this removes the surface glaze over the bonding area, enlarges the bonding surface, and improves esthetic blending of the repair.")]); }
-function abr(code, subs){ return st(code, subs, "Al₂O₃ air-abrasion with irrigation",
-  [it(subs, "Air-abrade the entire repair surface with aluminum-oxide particles under irrigation.", RINSE)]); }
-function verify(code, subs){ return st(code, subs, "Verification with fluorescent light",
-  [it(subs, "Inspect the surface under fluorescent (UV) light to confirm cleanliness and your substrate identification — resin-based materials fluoresce differently from tooth structure and ceramic. Repeat air-abrasion on any contaminated area.")],
-  {verify:true}); }
-function protect(subs){ var pl=subs.length>1; return st("#", subs, "Protect: "+names(subs),
-  [it(subs, "Cover "+(pl?"these substrates":"this substrate")+" with PTFE tape so the next acid step cannot contact "+(pl?"them":"it")+".")]); }
-function unprotect(subs){ var pl=subs.length>1; return st("#", subs, "Remove protection: "+names(subs),
-  [it(subs, "Carefully and completely remove the protective barrier from "+(pl?"these substrates":"this substrate")+".")], {slash:true}); }
-function hf(gcType){
-  var lines = {
-    feldspathic:"Feldspathic ceramic — 9.6% hydrofluoric acid for 90 s.",
-    leucite:"Leucite-reinforced ceramic — 5% or 9.6% hydrofluoric acid for 60 s.",
-    disilicate:"Lithium disilicate — 5% hydrofluoric acid for 20 s."
-  };
-  var items;
-  if(gcType && lines[gcType]){
-    items = [it(["GC"], "Etch the glass ceramic. "+lines[gcType], RINSE)];
-  } else {
-    items = [
-      it(["GC"], "Etch the glass ceramic with hydrofluoric acid — concentration and time depend on the ceramic type:", null),
-      it(["GC"], lines.feldspathic, null),
-      it(["GC"], lines.leucite, null),
-      it(["GC"], lines.disilicate, RINSE)
-    ];
-  }
-  return st("e", ["GC"], "Hydrofluoric acid etching", items,
-    {note:"⚠️ Hydrofluoric acid is highly caustic — rubber dam in place, soft tissues shielded, adjacent substrates protected.", warn:true,
-     note2:"Disclaimer: the concentrations and times shown are one validated protocol; the literature also reports other valid times and concentrations. Follow your ceramic and etchant manufacturer’s instructions."});
-}
-function ocPrime(){ return st("e", ["OC"], "MDP-based ceramic primer",
-  [it(["OC"], "Apply an MDP-based ceramic primer to the metal oxide ceramic (zirconia / alumina).", AIR)]); }
-function scrub(subs){ return st("f", subs, "Phosphoric acid scrubbing",
-  [it(subs, "Actively scrub the surface with phosphoric acid to remove debris and etching precipitates — a cleaning step, not a second etch.", RINSE)]); }
-function silane(code, subs){ return st(code, subs, "Silane with 10-MDP",
-  [it(subs, "Apply a 10-MDP–containing silane and let it react undisturbed.", WAIT)]); }
-function phosE(){ return st("4", ["E"], "Phosphoric acid — enamel",
-  [it(["E"], "Etch the enamel with phosphoric acid for 30–60 s.", RINSE)]); }
-function seP(){ return st("4", ["D"], "2-step self-etch primer with MDP",
-  [it(["D"], "Apply a 2-step self-etch primer containing MDP to the dentin / cement — active application for 20 s.", AIR)]); }
-function primeDR(){ return st("4", ["D"], "2-step self-etch primer with MDP",
-  [it(["D"], "Apply a 2-step self-etch primer containing MDP to the dentin / cement — active application for 20 s.", AIR)],
-  {note:"The composite is bonded through air-abrasion and adhesive here; silane is deliberately omitted. Silane can be applied to the composite to improve bonding — but if used, the silanized composite must first be isolated with PTFE tape before any acidic monomer (this MDP primer) reaches the dentin, or the acid degrades the silane. This makes the procedure harder without a meaningful clinical advantage."}); }
-function silR(){ return st("4", ["R"], "Silane with 10-MDP — composite",
-  [it(["R"], "Apply a 10-MDP–containing silane to the composite surface and let it react undisturbed.", WAIT)]); }
-function adhesive(code, subs){
-  var items = [];
-  var others = subs.filter(function(k){return k!=="D";});
-  if(subs.indexOf("D")>=0){
-    items.push(it(["D"], "Apply the 2-step self-etch adhesive resin to the dentin / cement — active application for 20 s.", AIR));
-    if(others.length) items.push(it(others, "Apply adhesive resin — active application for 20 s on tooth / resin; thin, uniform layer on ceramic.", AIR));
-  } else {
-    items.push(it(subs, "Apply adhesive resin over the whole repair surface — active application for 20 s on tooth / resin substrates; thin, uniform layer.", AIR));
-  }
-  return st(code, subs, "Adhesive resin application", items, {note:"Air-thin only — do not light-cure yet; curing is the next step."});
-}
-function cure(code, subs, final_){
-  return st(code, subs, "Light-curing",
-    [it(subs, "Light-cure according to the manufacturer’s recommended time.")]);
-}
-/* Universal finishing block — appended to every repair protocol */
-function fit(text, after){ return {neutral:true, subs:[], text:text, after:after||null}; }
-function fst(code, title, text, opts){ var s = st(code, [], title, [fit(text)]); s.finish=true; if(opts){for(var k in opts) s[k]=opts[k];} return s; }
-function finishSteps(){
-  return [
-    fst("F1","Glycerin gel & final light-cure","Apply glycerin gel over the entire repair surface to exclude oxygen, then light-cure again through the glycerin to fully polymerize the oxygen-inhibited surface layer."),
-    fst("F2","Finishing & occlusion check","Remove any excess and re-establish anatomy, embrasures and marginal continuity with fine diamonds / finishing burrs and discs. Verify and adjust static and excursive occlusion."),
-    fst("F3","Polishing","Polish the repair to a high shine (rubber points → polishing paste).")
-  ];
-}
-function coat(){ return st("7", ["D"], "Flowable resin coating — dentin",
-  [it(["D"], "Apply a 0.3–0.5 mm coating of flowable composite resin over the dentin / cement.")]); }
-function undercut(code, subs){ return st(code, subs, "Undercut removal (if necessary)",
-  [it(subs, "Block out undercuts on the fracture surface with flowable composite resin — only where needed. Skip if the surface has no undercuts.")]); }
-function buildup(code, subs){ return st(code, subs, "Medium-consistency composite resin",
-  [it(subs, "Build the repair with medium-consistency composite resin — incremental layers; restore anatomy, contacts and occlusion.")]); }
+  <section>
+    <h2>Who made it</h2>
+    <div class="card">
+      <div class="author">
+        <span class="bar"></span>
+        <p><strong>Rui Falacho, DDS, MSc, PhD</strong>
+        Associate Professor, ADEMA-UIB / University of Mallorca · Adjunct Assistant Professor, University of Pennsylvania School of Dental Medicine · Section Editor for Digital Dentistry, <em>Journal of Esthetic and Restorative Dentistry</em>.</p>
+      </div>
+    </div>
+  </section>
 
-/* ---------------- Sequences per substrate combination ---------------- */
-function seqGCcombo(bases, gcType){
-  var all = bases.concat(["GC"]);
-  if(bases.length===0){
-    return [iso("a",["GC"]), bevel(["GC"]), abr("c",["GC"]), verify("d",["GC"]), hf(gcType),
-      scrub(["GC"]), silane("g",["GC"]), adhesive("h",["GC"]), cure("i",["GC"]),
-      undercut("j",["GC"]), cure("k",["GC"]), buildup("l",["GC"]), cure("m",["GC"], false)];
-  }
-  var hasD=bases.indexOf("D")>=0, hasE=bases.indexOf("E")>=0, hasR=bases.indexOf("R")>=0;
-  var s = [iso("1a",all), bevel(["GC"]), abr("2c",all), verify("3d",all)];
-  if(hasD){
-    s.push(protect(bases), hf(gcType), scrub(["GC"]), silane("g",["GC"]), unprotect(bases), protect(["GC"]));
-    if(hasE) s.push(phosE());
-    s.push(hasR ? primeDR() : seP());
-    s.push(unprotect(["GC"]));
-    s.push(adhesive("5h",all), cure("6i",all), coat());
-    var others = bases.filter(function(k){return k!=="D";});
-    s.push(undercut(others.length?"7j":"j", others.concat(["GC"])));
-    s.push(cure("8k",all), buildup("9l",all), cure("10m",all,true));
-  } else if(hasE && hasR){
-    s.push(protect(["E","R"]), hf(gcType), scrub(["GC"]), unprotect(["E","R"]), phosE(), silane("4g",["R","GC"]));
-    s.push(adhesive("5h",all), cure("6i",all), undercut("7j",all), cure("8k",all), buildup("9l",all), cure("10m",all,true));
-  } else if(hasE){
-    s.push(protect(["E"]), hf(gcType), scrub(["GC"]), unprotect(["E"]), phosE(), silane("g",["GC"]));
-    s.push(adhesive("5h",all), cure("6i",all), undercut("7j",all), cure("8k",all), buildup("9l",all), cure("10m",all,true));
-  } else { /* R only */
-    s.push(protect(["R"]), hf(gcType), unprotect(["R"]), scrub(["GC"]), silane("4g",["R","GC"]));
-    s.push(adhesive("5h",all), cure("6i",all), undercut("7j",all), cure("8k",all), buildup("9l",all), cure("10m",all,true));
-  }
-  return s;
-}
-function seqOC(){
-  return [iso("a",["OC"]), bevel(["OC"]), abr("c",["OC"]), verify("d",["OC"]), ocPrime(),
-    adhesive("h",["OC"]), cure("i",["OC"]), undercut("j",["OC"]), cure("k",["OC"]),
-    buildup("l",["OC"]), cure("m",["OC"],true)];
-}
-function seqOCGC(gcType){
-  var all=["GC","OC"];
-  return [iso("a",all), bevel(["GC"]), abr("c",all), verify("d",all),
-    protect(["OC"]), hf(gcType), scrub(["GC"]), unprotect(["OC"]),
-    st("eg", ["GC","OC"], "Ceramic primers",
-      [it(["GC"], "Silane with 10-MDP on the glass ceramic — let it react undisturbed.", WAIT),
-       it(["OC"], "MDP-based ceramic primer on the metal oxide ceramic.", AIR)],
-      {note:"A universal MDP + silane ceramic primer can treat both surfaces in a single application."}),
-    adhesive("h",all), cure("i",all), undercut("j",all), cure("k",all), buildup("l",all), cure("m",all,true)];
-}
-function seqBase(bases){
-  var hasD=bases.indexOf("D")>=0, hasE=bases.indexOf("E")>=0, hasR=bases.indexOf("R")>=0;
-  var s=[iso("1",bases), abr("2",bases), verify("3",bases)];
-  if(hasE) s.push(phosE());
-  if(hasD && hasR) s.push(primeDR()); else if(hasD) s.push(seP()); else if(hasR) s.push(silR());
-  s.push(adhesive("5",bases), cure("6",bases));
-  if(hasD) s.push(coat());
-  var others = bases.filter(function(k){return k!=="D";});
-  if(others.length) s.push(undercut("7",others));
-  s.push(cure("8",bases), buildup("9",bases), cure("10",bases,true));
-  return s;
-}
-function comboLabel(sel){
-  var bases = BASE_ORDER.filter(function(k){return sel.indexOf(k)>=0;});
-  var hasGC = sel.indexOf("GC")>=0, hasOC = sel.indexOf("OC")>=0;
-  var cer = (hasOC && hasGC) ? "OC-GC" : (hasGC ? "GC" : (hasOC ? "OC" : ""));
-  if(!bases.length) return cer || "—";
-  return bases.join("/") + (cer ? "-"+cer : "");
-}
-function buildPlan(sel, gcType){
-  var bases = BASE_ORDER.filter(function(k){return sel.indexOf(k)>=0;});
-  var hasGC = sel.indexOf("GC")>=0, hasOC = sel.indexOf("OC")>=0;
-  var label = comboLabel(sel);
-  var res;
-  if(hasOC && bases.length) res = {endpoint:"ocmix", label:label};
-  else if(hasOC && hasGC) res = {label:"OC-GC", steps:seqOCGC(gcType)};
-  else if(hasOC) res = {label:"OC", steps:seqOC()};
-  else if(hasGC) res = {label:label, steps:seqGCcombo(bases, gcType)};
-  else res = {label:label+" (base only)", steps:seqBase(bases),
-    note:"Base-only combination — not shown in the treatment-sequence chart; derived directly from the base-substrate column of the decision tree."};
-  if(res.steps) res.steps = res.steps.concat(finishSteps());
-  return res;
-}
+  <section>
+    <h2>Keep it chairside</h2>
+    <div class="card">
+      <div class="install">
+        <span class="ico">📲</span>
+        <p><strong>Add it to your home screen.</strong> Open the guide, then tap Share → “Add to Home Screen” (iPhone) or the install icon (Android). It then opens like an app and <strong>works fully offline</strong> — no signal needed at the chair.</p>
+      </div>
+    </div>
+  </section>
 
-/* ---------------- State ---------------- */
-function fresh(){ return {screen:"home", cause:null, exp:null, cap:null, sel:[], gcType:"unknown", idx:0, doneCount:0, replaceReasons:[]}; }
-var state = fresh();
-try{
-  var saved = localStorage.getItem("crg-state-v1");
-  if(saved){ var p=JSON.parse(saved); if(p && p.screen) state=p; }
-}catch(e){}
-function save(){ try{ localStorage.setItem("crg-state-v1", JSON.stringify(state)); }catch(e){} }
+  <footer>
+    Decision-support tool for trained dental professionals — it complements, never replaces, clinical judgment.<br><br>
+    Beta · <a href="mailto:rifalacho@gmail.com?subject=Ceramic%20Repair%20Guide%20%E2%80%94%20feedback">Send feedback</a>
+  </footer>
 
-/* ---------------- Rendering helpers ---------------- */
-function circStyle(colors){
-  var cols = colors.map(function(k){return SUB[k].color;});
-  if(cols.length===1) return "background:"+cols[0];
-  var n=cols.length, segs=[];
-  for(var i=0;i<n;i++){ segs.push(cols[i]+" "+(100*i/n).toFixed(2)+"% "+(100*(i+1)/n).toFixed(2)+"%"); }
-  return "background:conic-gradient(from 180deg,"+segs.join(",")+")";
-}
-function circBg(step){ return step.finish ? "background:var(--finish)" : circStyle(step.colors); }
-function circ(step, extra){
-  var cls = "circ"+(step.slash?" slash":"")+(extra?" "+extra:"");
-  var fs = step.code.length>=3 ? "font-size:.78em" : "";
-  return '<span class="'+cls+'" style="'+circBg(step)+';'+fs+'"><span>'+step.code+"</span></span>";
-}
-function schips(subs){
-  return '<div class="schips">'+subs.map(function(k){
-    return '<span class="schip" style="background:'+SUB[k].color+'">'+SUB[k].name+"</span>";
-  }).join("")+"</div>";
-}
-function itemHtml(item){
-  if(item.neutral){
-    return '<div class="item" style="border-left-color:var(--muted)"><div class="itxt">'+item.text+"</div>"+
-      (item.after?'<span class="after">→ '+item.after+"</span>":"")+"</div>";
-  }
-  var border = SUB[item.subs[0]].color;
-  return '<div class="item" style="border-left-color:'+border+'">'+schips(item.subs)+
-    '<div class="itxt">'+item.text+"</div>"+
-    (item.after?'<span class="after">→ '+item.after+"</span>":"")+"</div>";
-}
-function railHtml(steps, idx, doneCount, interactive){
-  return '<div class="rail no-print">'+steps.map(function(s,i){
-    var cls = "circ dot"+(s.slash?" slash":"")+(i===idx&&interactive?" current":"")+(i<doneCount?" done":"");
-    var fs = s.code.length>=3 ? "font-size:.6rem" : "";
-    return '<button class="'+cls+'" style="'+circBg(s)+';'+fs+'" data-act="jump" data-i="'+i+'" title="'+s.title+'"><span>'+s.code+"</span></button>";
-  }).join("")+"</div>";
-}
-function backBtn(to){ return '<button class="btn ghost" data-act="nav" data-to="'+to+'">← Back</button>'; }
-function ctxLine(){
-  var bits=[];
-  if(state.screen!=="home" && state.screen!=="q1") {
-    if(state.cause) bits.push(CAUSES[state.cause].to==="repair"?"REPAIR":"REPLACE");
-    if(state.sel.length) bits.push(comboLabel(state.sel));
-    if(state.sel.indexOf("GC")>=0 && state.gcType && state.gcType!=="unknown") bits.push(GC_TYPES[state.gcType]);
-  }
-  return bits.join(" · ");
-}
+</main>
 
-/* ---------------- Screens ---------------- */
-function scrHome(){
-  var legend = Object.keys(SUB).map(function(k){
-    return '<span class="schip" style="background:'+SUB[k].color+'">'+k+" · "+SUB[k].name+"</span>";
-  }).join("");
-  return (
-  '<p class="eyebrow">Clinical decision support</p>'+
-  "<h1>Fractured ceramic restoration?<br>Solve it step by step.</h1>"+
-  '<p class="lead">From the first question — polish, repair or replace — to the exact adhesive sequence for the substrate combination in front of you.</p>'+
-  '<div class="btnrow"><button class="btn" data-act="start">Start a new case →</button></div>'+
-  '<div class="card" style="margin-top:26px"><h3>How it works</h3>'+
-    '<div class="howrow"><span class="hownum">1</span><div><strong>Decide.</strong> The app walks you through the decision tree: impairment → cause → repair vs. replace.</div></div>'+
-    '<div class="howrow"><span class="hownum">2</span><div><strong>Identify substrates.</strong> Select everything exposed on the fracture surface — tooth, resin, and/or ceramic.</div></div>'+
-    '<div class="howrow" style="margin-bottom:0"><span class="hownum">3</span><div><strong>Follow the sequence.</strong> The correct interleaved protocol is generated, one guided step at a time — with times, concentrations and rinse/dry cues.</div></div>'+
-  "</div>"+
-  '<div class="card"><h3>Substrate color code</h3><div class="legend">'+legend+"</div>"+
-    '<div class="note">Symbols from the treatment-sequence chart: numbers 1–10 = base (tooth-side) steps · letters a–m = ceramic steps · <strong>#</strong> = protect that substrate with PTFE tape before an acid step · crossed <strong>#̸</strong> = remove the protection · split circles = one action on several substrates at once · dark <strong>F1–F3</strong> = the universal finishing routine (final cure, finishing &amp; occlusion, polish) added to every protocol.</div>'+
-  "</div>"+
-  '<div class="foot">Based on the following publication: Almeida G, Marques JA, Blatz MB, Falacho RI. Managing Fractured Ceramic Restorations: Current Evidence and Best Practices — A Scoping Review. <em>J&nbsp;Esthet Restor Dent.</em> 2026;38(5):1032–1071. doi:10.1111/jerd.70055.<br><br>Decision-support tool for trained dental professionals — it complements, never replaces, clinical judgment.<br><br><strong>Beta v0.9.0</strong> · <a href="mailto:rifalacho@gmail.com?subject=Ceramic%20Repair%20Guide%20%E2%80%94%20beta%20feedback">Send feedback</a></div>');
-}
-function scrQ1(){
-  return (
-  '<p class="eyebrow">Step 1 · Assessment</p>'+
-  "<h2>Is there significant esthetic or functional impairment?</h2>"+
-  '<p class="lead" style="font-size:.95rem">Consider the fracture’s impact on function, occlusion, comfort and appearance.</p>'+
-  '<div class="bigrow" style="margin-top:16px">'+
-    '<button class="btn" data-act="q1" data-v="yes">Yes</button>'+
-    '<button class="btn ghost" data-act="q1" data-v="no">No</button>'+
-  "</div>"+
-  '<p class="hint" style="margin-top:14px">“No” = a minor chip or crack with no functional or esthetic consequence.</p>'+
-  '<div class="btnrow">'+backBtn("home")+"</div>");
-}
-function scrCause(){
-  function opt(id){ var c=CAUSES[id]; return '<button class="opt" data-act="cause" data-v="'+id+'"><div class="ot">'+c.t+'</div><div class="od">'+c.d+"</div></button>"; }
-  return (
-  '<p class="eyebrow">Step 2 · Identify the cause</p>'+
-  "<h2>What best describes this failure?</h2>"+
-  '<div class="grouplab">Points toward repair</div>'+opt("hazard")+opt("solvable")+
-  '<div class="grouplab">Points toward replacement</div>'+opt("inadequacy")+opt("esthetics")+opt("risk")+
-  '<div class="btnrow">'+backBtn("q1")+"</div>");
-}
-function scrFeas(){
-  function seg(q, val){
-    return '<div class="seg">'+
-      '<button class="'+(val==="yes"?"on":"")+'" data-act="feas" data-q="'+q+'" data-v="yes">Yes</button>'+
-      '<button class="'+(val==="no"?"on":"")+'" data-act="feas" data-q="'+q+'" data-v="no">No</button></div>';
-  }
-  var ready = state.exp && state.cap;
-  return (
-  '<p class="eyebrow">Step 3 · Confirm repair</p>'+
-  "<h2>Repair is indicated — confirm it is achievable.</h2>"+
-  '<div class="card"><h3>Are patient expectations compatible with a repair?</h3>'+
-  '<p class="hint">Shade-match limits, a possible visible repair margin and repair longevity discussed and accepted.</p>'+seg("exp",state.exp)+"</div>"+
-  '<div class="card"><h3>Can an adequate repair be performed?</h3>'+
-  '<p class="hint">Access, isolation feasibility, materials available, operator confidence.</p>'+seg("cap",state.cap)+"</div>"+
-  '<div class="btnrow">'+backBtn("cause")+'<button class="btn" data-act="feasgo" '+(ready?"":"disabled")+">Continue →</button></div>");
-}
-function scrSubs(){
-  function box(k, desc){
-    var on = state.sel.indexOf(k)>=0;
-    return '<button class="opt'+(on?" on":"")+'" data-act="sub" data-k="'+k+'" aria-pressed="'+on+'">'+
-      '<div class="ot" style="display:flex;align-items:center;gap:10px"><span class="schip" style="background:'+SUB[k].color+'">'+k+"</span>"+SUB[k].name+
-      '<span style="margin-left:auto;font-weight:700;color:'+(on?"var(--accent)":"var(--line)")+'">'+(on?"✓":"+")+"</span></div>"+
-      '<div class="od">'+desc+"</div></button>";
-  }
-  var gcOn = state.sel.indexOf("GC")>=0;
-  var gcSel = "";
-  if(gcOn){
-    gcSel = '<div class="gcwrap"><div class="grouplab" style="margin-top:0">Glass-ceramic type (sets the HF protocol)</div>'+
-      Object.keys(GC_TYPES).map(function(t){
-        var on = state.gcType===t;
-        return '<button class="opt'+(on?" on":"")+'" style="padding:9px 14px;margin-bottom:6px" data-act="gctype" data-v="'+t+'"><div class="ot" style="font-size:.9rem">'+GC_TYPES[t]+(t==="unknown"?" — show all HF options":"")+"</div></button>";
-      }).join("")+"</div>";
-  }
-  return (
-  '<p class="eyebrow">Step 4 · Substrate identification</p>'+
-  "<h2>What is exposed on the fracture surface?</h2>"+
-  '<p class="lead" style="font-size:.95rem">Select every substrate present — you can re-check under fluorescent light during the protocol.</p>'+
-  '<div class="grouplab">Base · tooth side</div>'+
-  box("E","Exposed enamel")+box("D","Exposed dentin and/or luting cement")+box("R","Existing composite resin (core, filling, previous repair)")+
-  '<div class="grouplab">Ceramic restoration</div>'+
-  box("GC","Feldspathic, leucite-reinforced or lithium disilicate")+gcSel+
-  box("OC","Zirconia or alumina (metal oxide, non-etchable)")+
-  '<div class="btnrow">'+backBtn("feas")+'<button class="btn" data-act="plan" '+(state.sel.length?"":"disabled")+">Generate protocol →</button></div>");
-}
-function scrOverview(){
-  var plan = buildPlan(state.sel, state.gcType);
-  var n = plan.steps.length;
-  var list = plan.steps.map(function(s,i){
-    var details = s.items.map(function(x){return x.text + (x.after?" → "+x.after:"");}).join(" · ");
-    var seen={}, subs=[];
-    s.items.forEach(function(x){ x.subs.forEach(function(k){ if(!seen[k]){seen[k]=1; subs.push(k);} }); });
-    var chips = '<span class="ochips">'+subs.map(function(k){
-      return '<span class="schip" style="background:'+SUB[k].color+'">'+SUB[k].name+"</span>";
-    }).join("")+"</span>";
-    return '<div class="lrow">'+circ(s)+'<div><div class="lt">'+(i+1)+". "+s.title+chips+'</div><div class="ld">'+details+"</div></div></div>";
-  }).join("");
-  return (
-  '<p class="eyebrow">Repair protocol</p>'+
-  "<h2>"+plan.label+" · "+n+" steps</h2>"+
-  '<div class="kv"><span class="chip">'+(CAUSES[state.cause]?CAUSES[state.cause].t:"Repair")+"</span>"+
-    (state.sel.indexOf("GC")>=0?'<span class="chip">'+GC_TYPES[state.gcType||"unknown"]+"</span>":"")+"</div>"+
-  railHtml(plan.steps, -1, state.doneCount, false)+
-  (plan.note?'<div class="note">'+plan.note+"</div>":"")+
-  '<div class="btnrow no-print"><button class="btn" data-act="begin">'+(state.doneCount>0?"Resume step-by-step →":"Begin step-by-step →")+"</button>"+
-  '<button class="btn ghost" data-act="print">Print / save PDF</button>'+backBtn("subs")+"</div>"+
-  '<div class="card listview" style="margin-top:18px"><h3>Full sequence</h3>'+list+"</div>");
-}
-function scrStep(){
-  var plan = buildPlan(state.sel, state.gcType);
-  var steps = plan.steps, n = steps.length;
-  if(state.idx>=n) state.idx=n-1;
-  var s = steps[state.idx];
-  var pct = Math.round(100*state.idx/n);
-  var noteCls = "note"+(s.warn?" warn":"");
-  return (
-  '<div class="no-print"><div class="k" style="font-family:var(--mono);font-size:.72rem;color:var(--muted)">Step '+(state.idx+1)+" of "+n+" · "+plan.label+"</div>"+
-  '<div class="pbar"><div class="pfill" style="width:'+pct+'%"></div></div>'+
-  railHtml(steps, state.idx, state.doneCount, true)+"</div>"+
-  '<div class="card">'+
-    '<div class="stephead">'+circ(s,"big")+'<div><div class="k">Sequence code · '+s.code+(s.slash?" (crossed)":"")+"</div><h2>"+s.title+"</h2></div></div>"+
-    '<div class="items">'+s.items.map(itemHtml).join("")+"</div>"+
-    (s.note?'<div class="'+noteCls+'">'+s.note+"</div>":"")+
-    (s.note2?'<div class="note">'+s.note2+"</div>":"")+
-    (s.verify?'<div class="note">Different substrates than expected? <button class="adjust" data-act="adjust">Adjust the substrate selection</button> — the sequence will be rebuilt.</div>':"")+
-  "</div>"+
-  '<div class="bigrow no-print">'+
-    '<button class="btn ghost" data-act="prev">← '+(state.idx===0?"Overview":"Previous")+"</button>"+
-    '<button class="btn" data-act="next">'+(state.idx===n-1?"Finish protocol ✓":"Done — next step →")+"</button>"+
-  "</div>"+
-  '<div class="btnrow no-print"><button class="rbtn" data-act="nav" data-to="overview">View full sequence</button></div>');
-}
-function scrDone(){
-  var plan = buildPlan(state.sel, state.gcType);
-  return (
-  '<p class="eyebrow">Protocol complete</p>'+
-  '<div class="verdict repair">Repair finished</div>'+
-  '<p class="lead">All '+plan.steps.length+" steps of the <strong>"+plan.label+"</strong> sequence are done.</p>"+
-  '<div class="card"><h3>Before dismissing the patient</h3><ul class="tight">'+
-    "<li>Confirm the final cure, finishing and polishing are complete, and the occlusion checked (steps F1–F3).</li>"+
-    "<li>If a solvable cause was identified, address it (e.g., occlusal adjustment, nightguard for parafunction).</li>"+
-    "<li>Document with photographs and schedule a recall to monitor the repair.</li>"+
-  "</ul></div>"+
-  '<div class="btnrow"><button class="btn" data-act="restart">Start a new case</button></div>');
-}
-function scrPolish(){
-  return (
-  '<p class="eyebrow">Decision</p>'+
-  '<div class="verdict polish">POLISH</div>'+
-  '<p class="lead">No significant esthetic or functional impairment — the fracture does not warrant a repair.</p>'+
-  '<div class="card"><h3>Management</h3><ul class="tight">'+
-    "<li>Smooth sharp edges and polish the fractured area (fine diamonds → ceramic polishing system → high-shine paste).</li>"+
-    "<li>Verify occlusion on the polished area.</li>"+
-    "<li>Document and monitor at recall — re-enter this algorithm if the defect progresses.</li>"+
-  "</ul></div>"+
-  '<div class="btnrow"><button class="btn" data-act="restart">Start a new case</button>'+backBtn("q1")+"</div>");
-}
-function scrReplace(){
-  var reasons = state.replaceReasons && state.replaceReasons.length ? state.replaceReasons : ["Clinical indication"];
-  var abilityBlock = state.cap==="no";
-  var referral = abilityBlock ?
-    '<div class="card" style="border-color:var(--accent)"><h3>Before replacing — consider referral</h3>'+
-    '<p style="margin:0 0 4px">If the only limitation is performing the repair, the restoration may still be repairable by another clinician. Referring for repair can preserve the existing restoration and spare the patient a full replacement.</p>'+
-    '<div class="note" style="border-top:none;margin-top:8px;padding-top:0">Replace only if repair is truly not achievable or not in the patient’s interest.</div></div>' : "";
-  return (
-  '<p class="eyebrow">Decision</p>'+
-  '<div class="verdict replace">REPLACE</div>'+
-  '<p class="lead">The algorithm points to replacing the restoration rather than repairing it.</p>'+
-  '<div class="card"><h3>Why</h3><ul class="tight">'+reasons.map(function(r){return "<li>"+r+"</li>";}).join("")+"</ul>"+
-  '<div class="note">Plan the replacement: address the failure cause in the new design (material choice, occlusal scheme, substrate management), and manage the tooth provisionally in the meantime.</div></div>'+
-  referral+
-  '<div class="btnrow"><button class="btn" data-act="restart">Start a new case</button>'+backBtn("cause")+"</div>");
-}
-function scrOcmix(){
-  return (
-  '<p class="eyebrow">Decision · '+comboLabel(state.sel)+"</p>"+
-  '<div class="verdict replace">Not common — general indication to REPLACE</div>'+
-  '<p class="lead">A fracture exposing metal oxide ceramic together with tooth or resin substrates ('+comboLabel(state.sel)+") is uncommon, and the algorithm gives a general indication to replace the restoration.</p>"+
-  '<div class="card"><div class="note" style="border-top:none;margin-top:0;padding-top:0">No validated combined repair sequence exists for this situation in the algorithm. If a repair is nonetheless elected as a provisional measure, it falls to clinical judgment outside this guide.</div></div>'+
-  '<div class="btnrow"><button class="btn" data-act="restart">Start a new case</button>'+backBtn("subs")+"</div>");
-}
-
-/* ---------------- Router & actions ---------------- */
-var SCREENS = {home:scrHome, q1:scrQ1, cause:scrCause, feas:scrFeas, subs:scrSubs,
-  overview:scrOverview, step:scrStep, done:scrDone, polish:scrPolish, replace:scrReplace, ocmix:scrOcmix};
-
-function render(){
-  save();
-  var fn = SCREENS[state.screen] || scrHome;
-  document.getElementById("app").innerHTML = fn();
-  document.getElementById("ctx").textContent = ctxLine();
-  document.getElementById("topnew").style.display = (state.screen==="home") ? "none" : "";
-  var cur = document.querySelector(".dot.current");
-  if(cur && cur.scrollIntoView){
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    try{ cur.scrollIntoView({inline:"center", block:"nearest", behavior:reduce?"auto":"smooth"}); }catch(e){}
-  }
-  window.scrollTo(0,0);
-}
-function act(d){
-  switch(d.act){
-    case "start": state = fresh(); state.screen="q1"; break;
-    case "q1": state.screen = (d.v==="yes") ? "cause" : "polish"; break;
-    case "cause":
-      state.cause = d.v;
-      if(CAUSES[d.v].to==="replace"){ state.replaceReasons=[CAUSES[d.v].t]; state.screen="replace"; }
-      else state.screen="feas";
-      break;
-    case "feas": state[d.q]=d.v; break;
-    case "feasgo": {
-      var rs=[];
-      if(state.exp==="no") rs.push("Patient expectations not compatible with a repair");
-      if(state.cap==="no") rs.push("Clinician inability to perform an adequate restoration");
-      if(rs.length){ state.replaceReasons=rs; state.screen="replace"; }
-      else state.screen="subs";
-      break; }
-    case "sub": {
-      var i = state.sel.indexOf(d.k);
-      if(i>=0) state.sel.splice(i,1); else state.sel.push(d.k);
-      state.idx=0; state.doneCount=0;
-      break; }
-    case "gctype": state.gcType=d.v; break;
-    case "plan": {
-      var p = buildPlan(state.sel, state.gcType);
-      state.idx=0; state.doneCount=0;
-      state.screen = p.endpoint==="ocmix" ? "ocmix" : "overview";
-      break; }
-    case "begin": state.idx = Math.min(state.doneCount, buildPlan(state.sel,state.gcType).steps.length-1); state.screen="step"; break;
-    case "jump": state.idx=parseInt(d.i,10)||0; state.screen="step"; break;
-    case "next": {
-      var nn = buildPlan(state.sel, state.gcType).steps.length;
-      if(state.idx+1>state.doneCount) state.doneCount=state.idx+1;
-      if(state.doneCount<=state.idx) state.doneCount=state.idx+1;
-      if(state.idx>=nn-1){ state.doneCount=nn; state.screen="done"; }
-      else state.idx++;
-      break; }
-    case "prev": if(state.idx===0) state.screen="overview"; else state.idx--; break;
-    case "adjust": state.screen="subs"; break;
-    case "nav": state.screen=d.to; break;
-    case "restart": state = fresh(); break;
-    case "homeask": state.screen="home"; break;
-    case "print": window.print(); return;
-    default: return;
-  }
-  render();
-}
-document.addEventListener("click", function(e){
-  var t = e.target.closest ? e.target.closest("[data-act]") : null;
-  if(!t) return;
-  act(t.dataset);
-});
-document.addEventListener("keydown", function(e){
-  if((e.key==="Enter"||e.key===" ") && e.target.getAttribute && e.target.getAttribute("role")==="button"){
-    e.preventDefault(); act(e.target.dataset);
-  }
-});
-render();
-})();
-</script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script>
 </body>
 </html>
